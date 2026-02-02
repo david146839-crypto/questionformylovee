@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+body {
+    background:
+        linear-gradient(to bottom, #ff4d88, #ffb6c1),
+        url("https://images.unsplash.com/photo-1518895949257-7621c3c786d7");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 40px;
+    border-radius: 16px;
+}
+
+h1 {
+    color: #d6004c;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    position: relative;
+    height: 80px;
+}
+
+button {
+    padding: 14px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#yes {
+    background-color: #ff4d88;
+    color: white;
+}
+
+#no {
+    position: absolute;
+    background-color: #ff99bb;
+    color: white;
+    left: 140px;
+}
+
+.roses {
+    position: fixed;
+    top: -50px;
+    font-size: 32px;
+    animation: floatDown 6s linear infinite;
+}
+
+@keyframes floatDown {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+#loveMessage {
+    font-size: 36px;
+    color: #d6004c;
+    display: none;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="card">
+    <h1>Ellie, would you be my Valentine?</h1>
+    <div class="buttons">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+    <div id="loveMessage">I love you</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const card = document.getElementById("card");
+const loveMessage = document.getElementById("loveMessage");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+    loveMessage.style.display = "block";
+    spawnRoses();
+});
+
+function spawnRoses() {
+    for (let i = 0; i < 25; i++) {
+        const rose = document.createElement("div");
+        rose.className = "roses";
+        rose.innerText = "🌹";
+        rose.style.left = Math.random() * 100 + "vw";
+        rose.style.animationDuration = 4 + Math.random() * 4 + "s";
+        document.body.appendChild(rose);
+
+        setTimeout(() => {
+            rose.remove();
+        }, 8000);
+    }
+}
+</script>
+
+</body>
+</html>
